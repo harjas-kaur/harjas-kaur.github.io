@@ -1,116 +1,58 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Accessible 3-Tab Switcher with URL hash syncing & Arrow-key support
-  const tabs = Array.from(document.querySelectorAll('.tab-btn'));
-  const panels = Array.from(document.querySelectorAll('.tab-panel'));
-
-  const activateTab = (tabName, updateHash = true) => {
-    const valid = tabs.some((t) => t.dataset.tab === tabName);
-    const target = valid ? tabName : 'overview';
-
-    tabs.forEach((t) => {
-      const active = t.dataset.tab === target;
-      t.setAttribute('aria-selected', String(active));
-      t.tabIndex = active ? 0 : -1;
-    });
-
-    panels.forEach((p) => {
-      const match = p.id === `panel-${target}`;
-      if (match) {
-        p.removeAttribute('hidden');
-      } else {
-        p.setAttribute('hidden', '');
-      }
-    });
-
-    if (updateHash && window.location.hash !== `#${target}`) {
-      history.replaceState(null, '', `#${target}`);
-    }
-  };
-
-  const hashTab = window.location.hash.replace('#', '');
-  activateTab(hashTab || 'overview', false);
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateTab(tab.dataset.tab));
-
-    tab.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        const dir = e.key === 'ArrowRight' ? 1 : -1;
-        const next = tabs[(index + dir + tabs.length) % tabs.length];
-        next.focus();
-        activateTab(next.dataset.tab);
-      }
+  // 1. Cursor-reactive spotlight on cards
+  document.querySelectorAll('.spotlight-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
     });
   });
 
-  window.addEventListener('hashchange', () => {
-    const next = window.location.hash.replace('#', '');
-    if (next) activateTab(next, false);
-  });
-
-  // CV [PDF] button opens Experience tab and triggers print dialog
-  const cvBtn = document.getElementById('cv-btn');
-  if (cvBtn) {
-    cvBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      activateTab('experience');
-      window.print();
+  // 2. Staggered scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && reveals.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+    reveals.forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min(idx * 45, 220)}ms`;
+      observer.observe(el);
     });
+  } else {
+    reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 2. One-click copyable email
-  const copyBtn = document.getElementById('copy-email-btn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.email;
-      try {
-        await navigator.clipboard.writeText(email);
-        copyBtn.textContent = 'Copied Email';
-        setTimeout(() => {
-          copyBtn.textContent = 'Copy Email';
-        }, 1800);
-      } catch {
-        window.location.href = `mailto:${email}`;
-      }
+  // 3. Research project filter (supports ?filter=... query param)
+  const buttons = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('[data-category]');
+
+  const applyFilter = (filter) => {
+    if (!buttons.length || !items.length) return;
+    buttons.forEach((b) => b.classList.toggle('active', b.dataset.filter === filter));
+    items.forEach((item) => {
+      const categories = (item.dataset.category || '').split(/\s+/);
+      const match = filter === 'all' || categories.includes(filter);
+      item.classList.toggle('is-hidden', !match);
     });
-  }
-
-  // 3. Quick Dossier Hamburger Sidebar
-  const openBtn = document.getElementById('open-sidebar-btn');
-  const closeBtn = document.getElementById('close-sidebar-btn');
-  const sidebar = document.getElementById('dossier-sidebar');
-  const backdrop = document.getElementById('sidebar-backdrop');
-
-  const setSidebar = (open) => {
-    if (!sidebar || !backdrop || !openBtn) return;
-    if (open) {
-      sidebar.removeAttribute('hidden');
-      backdrop.removeAttribute('hidden');
-      openBtn.setAttribute('aria-expanded', 'true');
-      closeBtn?.focus();
-    } else {
-      sidebar.setAttribute('hidden', '');
-      backdrop.setAttribute('hidden', '');
-      openBtn.setAttribute('aria-expanded', 'false');
-    }
   };
 
-  openBtn?.addEventListener('click', () => setSidebar(true));
-  closeBtn?.addEventListener('click', () => setSidebar(false));
-  backdrop?.addEventListener('click', () => setSidebar(false));
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && sidebar && !sidebar.hasAttribute('hidden')) {
-      setSidebar(false);
+  if (buttons.length && items.length) {
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get('filter');
+    if (initial && ['all', 'security', 'architecture', 'asic'].includes(initial)) {
+      applyFilter(initial);
     }
-  });
 
-  document.querySelectorAll('[data-sidebar-tab]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      activateTab(link.dataset.sidebarTab);
-      setSidebar(false);
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
     });
-  });
+  }
 });
