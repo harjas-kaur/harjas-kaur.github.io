@@ -1,88 +1,116 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Theme toggle (dark wafer default, light paper optional)
-  const themeBtn = document.getElementById('theme-toggle');
-  const root = document.documentElement;
-  const sunIcon =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
-  const moonIcon =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  // 1. Accessible 3-Tab Switcher with URL hash syncing & Arrow-key support
+  const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+  const panels = Array.from(document.querySelectorAll('.tab-panel'));
 
-  const syncThemeBtn = () => {
-    if (!themeBtn) return;
-    const isLight = root.getAttribute('data-theme') === 'light';
-    themeBtn.innerHTML = isLight ? `${moonIcon}<span>Dark</span>` : `${sunIcon}<span>Light</span>`;
-    themeBtn.setAttribute('aria-pressed', String(isLight));
+  const activateTab = (tabName, updateHash = true) => {
+    const valid = tabs.some((t) => t.dataset.tab === tabName);
+    const target = valid ? tabName : 'overview';
+
+    tabs.forEach((t) => {
+      const active = t.dataset.tab === target;
+      t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+
+    panels.forEach((p) => {
+      const match = p.id === `panel-${target}`;
+      if (match) {
+        p.removeAttribute('hidden');
+      } else {
+        p.setAttribute('hidden', '');
+      }
+    });
+
+    if (updateHash && window.location.hash !== `#${target}`) {
+      history.replaceState(null, '', `#${target}`);
+    }
   };
 
-  syncThemeBtn();
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const nextIsLight = root.getAttribute('data-theme') !== 'light';
-      if (nextIsLight) {
-        root.setAttribute('data-theme', 'light');
-        localStorage.setItem('theme', 'light');
-      } else {
-        root.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'dark');
-      }
-      syncThemeBtn();
-    });
-  }
+  const hashTab = window.location.hash.replace('#', '');
+  activateTab(hashTab || 'overview', false);
 
-  // 2. Cursor-reactive spotlight on cards
-  document.querySelectorAll('.spotlight-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateTab(tab.dataset.tab));
+
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const next = tabs[(index + dir + tabs.length) % tabs.length];
+        next.focus();
+        activateTab(next.dataset.tab);
+      }
     });
   });
 
-  // 3. Staggered scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && reveals.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
-    );
-    reveals.forEach((el, idx) => {
-      el.style.transitionDelay = `${Math.min(idx * 45, 220)}ms`;
-      observer.observe(el);
+  window.addEventListener('hashchange', () => {
+    const next = window.location.hash.replace('#', '');
+    if (next) activateTab(next, false);
+  });
+
+  // CV [PDF] button opens Experience tab and triggers print dialog
+  const cvBtn = document.getElementById('cv-btn');
+  if (cvBtn) {
+    cvBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      activateTab('experience');
+      window.print();
     });
-  } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 4. Research project filter (supports ?filter=... query param)
-  const buttons = document.querySelectorAll('.filter-btn');
-  const items = document.querySelectorAll('[data-category]');
-
-  const applyFilter = (filter) => {
-    if (!buttons.length || !items.length) return;
-    buttons.forEach((b) => b.classList.toggle('active', b.dataset.filter === filter));
-    items.forEach((item) => {
-      const categories = (item.dataset.category || '').split(/\s+/);
-      const match = filter === 'all' || categories.includes(filter);
-      item.classList.toggle('is-hidden', !match);
+  // 2. One-click copyable email
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = 'Copied Email';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy Email';
+        }, 1800);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
     });
+  }
+
+  // 3. Quick Dossier Hamburger Sidebar
+  const openBtn = document.getElementById('open-sidebar-btn');
+  const closeBtn = document.getElementById('close-sidebar-btn');
+  const sidebar = document.getElementById('dossier-sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+
+  const setSidebar = (open) => {
+    if (!sidebar || !backdrop || !openBtn) return;
+    if (open) {
+      sidebar.removeAttribute('hidden');
+      backdrop.removeAttribute('hidden');
+      openBtn.setAttribute('aria-expanded', 'true');
+      closeBtn?.focus();
+    } else {
+      sidebar.setAttribute('hidden', '');
+      backdrop.setAttribute('hidden', '');
+      openBtn.setAttribute('aria-expanded', 'false');
+    }
   };
 
-  if (buttons.length && items.length) {
-    const params = new URLSearchParams(window.location.search);
-    const initial = params.get('filter');
-    if (initial && ['all', 'security', 'architecture', 'asic'].includes(initial)) {
-      applyFilter(initial);
-    }
+  openBtn?.addEventListener('click', () => setSidebar(true));
+  closeBtn?.addEventListener('click', () => setSidebar(false));
+  backdrop?.addEventListener('click', () => setSidebar(false));
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar && !sidebar.hasAttribute('hidden')) {
+      setSidebar(false);
+    }
+  });
+
+  document.querySelectorAll('[data-sidebar-tab]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      activateTab(link.dataset.sidebarTab);
+      setSidebar(false);
     });
-  }
+  });
 });

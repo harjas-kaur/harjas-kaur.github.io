@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Harjas Kaur | Computer Architecture, Hardware Security &amp; VLSI</title>
-  <meta name="description" content="Harjas Kaur — Computer Architecture, Hardware Security, and VLSI Design researcher (IIT Ropar B.Tech EE, IEEE ISVLSI 2026 author, Ixana AI, ex-Microsoft Physical Design).">
+  <meta name="description" content="Harjas Kaur — B.Tech Electrical Engineering (IIT Ropar), Silicon Engineering Associate at Ixana AI, ex-Microsoft Physical Design Intern, and IEEE ISVLSI 2026 author working on PUFs, gem5/ChampSim memory defenses, and RTL-to-GDSII flows.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://harjas-kaur.github.io/">
-  <meta property="og:title" content="Harjas Kaur | Computer Architecture &amp; Hardware Security">
-  <meta property="og:description" content="Research on physics-informed PUF modeling (IEEE ISVLSI 2026), gem5 RowHammer defenses, ChampSim cache remapping, and RTL-to-GDSII flows.">
+  <meta property="og:title" content="Harjas Kaur | Computer Architecture, Hardware Security &amp; VLSI">
+  <meta property="og:description" content="Research monograph covering IEEE ISVLSI 2026 PUF environmental modeling, gem5 Cache Line Pinning, ChampSim dynamic set remapping, Microsoft floorplan automation, and Sky130 ASIC design.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://harjas-kaur.github.io/">
   <meta property="og:image" content="https://harjas-kaur.github.io/harjas-photo.jpg">
@@ -16,14 +16,8 @@
   <meta name="twitter:title" content="Harjas Kaur | Computer Architecture &amp; Hardware Security">
   <meta name="twitter:description" content="IEEE ISVLSI 2026 author and Silicon Engineering Associate working across PUFs, memory subsystems, and VLSI.">
   <meta name="twitter:image" content="https://harjas-kaur.github.io/harjas-photo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    (function () {
-      var saved = localStorage.getItem('theme');
-      if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
-    })();
-  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,70 +55,433 @@
   </script>
 </head>
 <body>
-  <nav class="navbar" aria-label="Primary navigation">
-    <div class="nav-container">
-      <a href="index.html" class="brand">Harjas Kaur</a>
-      <div class="nav-links">
-        <a href="index.html" class="active">Home</a>
-        <a href="research.html">Research</a>
-        <a href="about.html">About</a>
+  <div class="page-shell">
+    <!-- Persistent Top Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="masthead-id">
+          <h1>Harjas Kaur</h1>
+          <p class="masthead-role">Silicon Engineering Associate, Ixana AI · B.Tech EE, IIT Ropar (2022–2026)</p>
+        </div>
+
+        <div class="masthead-controls">
+          <span class="availability-badge"><span class="availability-dot" aria-hidden="true"></span>Open to PhD Supervision &amp; Research Roles</span>
+          <button class="btn-editorial" id="copy-email-btn" type="button" data-email="harjaskaurbassi@gmail.com">Copy Email</button>
+          <a class="btn-editorial btn-solid" href="#experience" id="cv-btn">CV [PDF]</a>
+          <button class="hamburger-btn" id="open-sidebar-btn" type="button" aria-controls="dossier-sidebar" aria-expanded="false" aria-label="Open quick dossier sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+            <span>Dossier</span>
+          </button>
+        </div>
       </div>
-      <div class="nav-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme"></button>
-        <a class="small-link arrow-link" href="https://github.com/harjas-kaur" target="_blank" rel="noreferrer">GitHub <span class="arrow">↗</span></a>
+
+      <div class="masthead-summary">
+        <div>
+          <p class="bio-copy">I work at the intersection of computer architecture, hardware security, and VLSI design—connecting architectural simulation models in PyPUF, gem5, and ChampSim with physical silicon behavior and open-source RTL-to-GDSII flows.</p>
+          <div class="inline-links">
+            <a href="https://github.com/harjas-kaur" target="_blank" rel="noreferrer">[GitHub]</a>
+            <a href="https://www.linkedin.com/in/harjas-kaur-bassi/" target="_blank" rel="noreferrer">[LinkedIn]</a>
+            <a href="https://zenodo.org/records/22248627" target="_blank" rel="noreferrer">[ISVLSI Preprint]</a>
+            <a href="mailto:harjaskaurbassi@gmail.com">[harjaskaurbassi@gmail.com]</a>
+          </div>
+        </div>
+
+        <aside class="dossier-box" aria-label="Research Focus and Stack">
+          <div class="dossier-title">Research Focus &amp; Stack</div>
+          <dl class="dossier-grid">
+            <dt>Focus</dt>
+            <dd>PUFs, RowHammer, Memory Systems, VLSI</dd>
+            <dt>Simulators</dt>
+            <dd>gem5 (ARMv8-A), ChampSim, PyPUF</dd>
+            <dt>HDL &amp; EDA</dt>
+            <dd>SystemVerilog, SVA, Fusion Compiler, OpenLane, Sky130</dd>
+            <dt>Languages</dt>
+            <dd>C/C++, Python, Tcl, Bash</dd>
+          </dl>
+        </aside>
       </div>
+    </header>
+
+    <!-- Sticky Architectural 3-Tab Switcher -->
+    <nav class="tab-bar" role="tablist" aria-label="Portfolio sections">
+      <button class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview" type="button">
+        <span class="tab-num">01 /</span><span>OVERVIEW</span>
+      </button>
+      <button class="tab-btn" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false" data-tab="research" type="button">
+        <span class="tab-num">02 /</span><span>RESEARCH &amp; PROJECTS</span>
+      </button>
+      <button class="tab-btn" role="tab" id="tab-experience" aria-controls="panel-experience" aria-selected="false" data-tab="experience" type="button">
+        <span class="tab-num">03 /</span><span>EXPERIENCE &amp; BACKGROUND</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="section-heading-row">
+          <h2>Overview</h2>
+          <span class="section-kicker">Summary &amp; Key Output</span>
+        </div>
+
+        <div class="entry-list">
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">IEEE ISVLSI 2026</span>
+              <span class="entry-label">Publication</span>
+              <span class="entry-metric">Accepted Short Paper</span>
+            </div>
+            <div class="entry-body">
+              <h3>Physics-Informed Environmental Modeling of PUF Architectures Using the PyPUF Framework</h3>
+              <p class="entry-sub">Harjas Kaur, Devarshi Mrinal Das, and Neeraj Goel</p>
+              <p>Extended PyPUF with an Alpha-Power-Law delay model across 100,000 CRPs (0–140°C, 0.5–3 V). Showed that supply-voltage drift degrades reliability more than temperature and evaluated cross-environment MLP attacks across Arbiter, Interpose, Permutation, and Lightweight Secure PUFs.</p>
+              <div class="entry-links">
+                <a href="https://zenodo.org/records/22248627" target="_blank" rel="noreferrer">[Preprint]</a>
+                <a href="https://github.com/harjas-kaur/pypuf-temp" target="_blank" rel="noreferrer">[Code]</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">Aug 2026 — Present</span>
+              <span class="entry-label">Current Role</span>
+            </div>
+            <div class="entry-body">
+              <h3>Silicon Engineering Associate · Founder’s Office, Ixana AI</h3>
+              <p>Evaluating RF transceivers and vendor evaluation kits, authoring product datasheets, supporting post-silicon validation, and co-authoring DARPA/DoD low-power microelectronics proposals in Bengaluru, India.</p>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">2022 — 2026</span>
+              <span class="entry-label">Education</span>
+              <span class="entry-metric">CGPA 7.55 / 10.0</span>
+            </div>
+            <div class="entry-body">
+              <h3>B.Tech in Electrical Engineering, IIT Ropar</h3>
+              <p>Completed undergraduate thesis under Dr. Neeraj Goel and Dr. Devarshi Mrinal Das on environmental PUF modeling and gem5 Cache Line Pinning mitigations against RowHammer.</p>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">Off the Clock</span>
+              <span class="entry-label">Profile</span>
+            </div>
+            <div class="entry-body">
+              <div class="portrait-row">
+                <img src="harjas-photo.jpg" alt="Portrait of Harjas Kaur" class="portrait-img">
+                <div>
+                  <h3>Outside the Lab</h3>
+                  <p>Outside work, I sketch, run sprints, and train in martial arts. During undergrad, I served as Institute Sports Secretary and captained the IIT Ropar athletics team across four Inter-IIT meets.</p>
+                  <p class="mono" style="font-size: 0.78rem; color: var(--ink);">sketching · sprinting · martial arts</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: RESEARCH & PROJECTS -->
+      <section class="tab-panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research" hidden>
+        <div class="section-heading-row">
+          <h2>Research &amp; Projects</h2>
+          <span class="section-kicker">Publications, Simulators &amp; Silicon</span>
+        </div>
+
+        <div class="entry-list">
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">IEEE ISVLSI 2026</span>
+              <span class="entry-label">Security · PUFs</span>
+              <span class="entry-metric">100,000 CRPs · 0–140°C</span>
+            </div>
+            <div class="entry-body">
+              <h3>Physics-Informed Environmental Modeling of PUF Architectures</h3>
+              <p class="entry-sub">Harjas Kaur, Devarshi Mrinal Das, and Neeraj Goel — Accepted Short Paper; Poster</p>
+              <ul class="entry-bullets">
+                <li>Integrated an analytical Alpha-Power-Law delay model into PyPUF (<span class="mono">NoisyLTFArray</span>) to capture temperature and supply-voltage scaling across 0–140°C and 0.5–3 V.</li>
+                <li>Demonstrated that voltage variation degrades reliability more than temperature (Feed-Forward Arbiter most robust; Interpose PUF most sensitive), while cross-environment MLP attacks reach 78.6–98.9% accuracy on Arbiter variants versus ~50% on Permutation and Lightweight Secure PUFs.</li>
+              </ul>
+              <div class="entry-links">
+                <a href="https://zenodo.org/records/22248627" target="_blank" rel="noreferrer">[Preprint]</a>
+                <a href="https://github.com/harjas-kaur/pypuf-temp" target="_blank" rel="noreferrer">[Code]</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">2025 — 2026</span>
+              <span class="entry-label">Architecture · Security</span>
+              <span class="entry-metric">gem5 v20 / v21 · ARMv8-A</span>
+            </div>
+            <div class="entry-body">
+              <h3>Cache Line Pinning (CLP) Analysis in gem5</h3>
+              <ul class="entry-bullets">
+                <li>Ported a RowHammer cache-line pinning defense to ARM AArch64 full-system Linux in gem5, adding line-pinning metadata to the memory packet layer after identifying that pinning decisions were not propagating across the cache hierarchy.</li>
+                <li>Characterized a replacement-starvation failure mode across 1K–10M access thresholds where excessive pin accumulation under sustained traffic causes persistent kernel hangs during ARM Linux boot.</li>
+              </ul>
+              <div class="entry-links">
+                <a href="https://github.com/harjas-kaur" target="_blank" rel="noreferrer">[GitHub Profile]</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">2026</span>
+              <span class="entry-label">Architecture · C++</span>
+              <span class="entry-metric">-1.27% LLC Miss · +0.15% IPC</span>
+            </div>
+            <div class="entry-body">
+              <h3>Dynamic Cache-Set Remapping in ChampSim</h3>
+              <ul class="entry-bullets">
+                <li>Built an epoch-based Victim-Spill and Swap-on-Hit set-remapping policy across the L2 and last-level caches in ChampSim (<span class="mono">src/cache.cc</span>) pairing high-miss sets with underutilized sets while preserving LRU order.</li>
+                <li>Fixed cross-cache counter collisions and fill assertions across four SPEC CPU traces (<span class="mono">namd</span>, <span class="mono">gobmk</span>, <span class="mono">astar</span>, <span class="mono">mcf</span>), cutting <span class="mono">473.astar</span> LLC misses by 1.27% (15,330 to 15,136) and improving IPC by 0.15% with no extra cache ways.</li>
+              </ul>
+              <div class="entry-links">
+                <a href="https://github.com/harjas-kaur/champsim-remapping" target="_blank" rel="noreferrer">[Code]</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">May — Jul 2025</span>
+              <span class="entry-label">Physical Design · Microsoft</span>
+              <span class="entry-metric">~15 min vs. multi-week</span>
+            </div>
+            <div class="entry-body">
+              <h3>Floorplan Review Automation (Synopsys Fusion Compiler)</h3>
+              <ul class="entry-bullets">
+                <li>Automated AI-accelerator floorplan diagramming in Synopsys Fusion Compiler using Tcl to extract block hierarchy and generate Visio views in ~15 minutes, replacing a multi-week manual workflow.</li>
+                <li>Built a Tkinter diff-tracking GUI backed by a schema-versioned JSON intermediate representation to isolate layer changes across iterations and back-port edits to physical design tools.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">2025</span>
+              <span class="entry-label">ASIC · Sky130</span>
+              <span class="entry-metric">180 → 190 MHz (+5.6%)</span>
+            </div>
+            <div class="entry-body">
+              <h3>AXI-Lite to APB Bridge RTL-to-GDSII Flow</h3>
+              <ul class="entry-bullets">
+                <li>Designed baseline and pipelined AXI-Lite to APB protocol bridges in SystemVerilog with SystemVerilog Assertions (SVA) verifying handshake compliance.</li>
+                <li>Executed an open-source RTL-to-GDSII flow via OpenLane and Sky130, increasing post-route clock frequency from 180 MHz to ~190 MHz (+5.6%) via pipelining.</li>
+              </ul>
+              <div class="entry-links">
+                <a href="https://github.com/harjas-kaur/asic_projects" target="_blank" rel="noreferrer">[Code]</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">Coursework</span>
+              <span class="entry-label">RTL · Verilog</span>
+              <span class="entry-metric">5-Stage RV32I</span>
+            </div>
+            <div class="entry-body">
+              <h3>RISC-V RV32I Pipelined Processor</h3>
+              <p>Designed a 5-stage pipelined RV32I core with data forwarding, hazard detection, a Branch Target Buffer, and a 2-bit saturating predictor. Verified using Icarus Verilog and GTKWave.</p>
+              <div class="entry-links">
+                <a href="https://github.com/harjas-kaur/CS204_Project" target="_blank" rel="noreferrer">[Code]</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="figures-block">
+          <div class="section-heading-row">
+            <h2>Artifacts &amp; Figures</h2>
+            <span class="section-kicker">GDSII Layouts &amp; Waveforms</span>
+          </div>
+          <div class="figure-grid">
+            <figure class="figure-item">
+              <a href="https://github.com/harjas-kaur/asic_projects" target="_blank" rel="noreferrer">
+                <img src="https://raw.githubusercontent.com/harjas-kaur/asic_projects/main/images/pipelined_gds.png" alt="Pipelined AXI-Lite to APB bridge Sky130 GDSII layout" loading="lazy">
+              </a>
+              <figcaption>Sky130 · Pipelined bridge GDSII</figcaption>
+            </figure>
+            <figure class="figure-item">
+              <a href="https://github.com/harjas-kaur/asic_projects" target="_blank" rel="noreferrer">
+                <img src="https://raw.githubusercontent.com/harjas-kaur/asic_projects/main/images/pipelined_routing.png" alt="Detailed physical routing layout of the pipelined bridge" loading="lazy">
+              </a>
+              <figcaption>Physical design · Detailed routing</figcaption>
+            </figure>
+            <figure class="figure-item">
+              <a href="https://github.com/harjas-kaur/CS204_Project" target="_blank" rel="noreferrer">
+                <img src="https://raw.githubusercontent.com/harjas-kaur/CS204_Project/main/images/branch_pred_gtk.png" alt="GTKWave RISC-V BTB branch prediction waveform" loading="lazy">
+              </a>
+              <figcaption>RV32I · BTB prediction waveform</figcaption>
+            </figure>
+            <figure class="figure-item">
+              <a href="https://github.com/harjas-kaur/CS204_Project" target="_blank" rel="noreferrer">
+                <img src="https://raw.githubusercontent.com/harjas-kaur/CS204_Project/main/images/mispredE-1.png" alt="GTKWave branch misprediction recovery waveform" loading="lazy">
+              </a>
+              <figcaption>Pipeline verification · Misprediction recovery</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EXPERIENCE & BACKGROUND -->
+      <section class="tab-panel" id="panel-experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
+        <div class="section-heading-row">
+          <h2>Experience &amp; Background</h2>
+          <span class="section-kicker">Industry, Research &amp; Education</span>
+        </div>
+
+        <div class="entry-list">
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">Aug 2026 — Present</span>
+              <span class="entry-label">Bengaluru, India</span>
+              <div class="org-logo-wrap org-logo-wrap--wide" title="Ixana AI">
+                <img src="logos/ixana.svg" alt="Ixana AI logo">
+              </div>
+            </div>
+            <div class="entry-body">
+              <h3>Silicon Engineering Associate · Founder’s Office</h3>
+              <p class="entry-sub">Ixana AI</p>
+              <ul class="entry-bullets">
+                <li>Evaluating RF transceivers and vendor evaluation kits across power, link-budget, and interface specifications for competitive benchmarking.</li>
+                <li>Authoring product datasheets and internal engineering documentation while supporting the post-silicon validation team.</li>
+                <li>Co-authoring DARPA/DoD technical proposals for low-power microelectronics and embedded systems, covering literature baselining and technical framing.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">May 2025 — Jul 2025</span>
+              <span class="entry-label">Bengaluru, India</span>
+              <div class="org-logo-wrap" title="Microsoft">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="2" width="9" height="9" fill="#f25022"/>
+                  <rect x="13" y="2" width="9" height="9" fill="#7fba00"/>
+                  <rect x="2" y="13" width="9" height="9" fill="#00a4ef"/>
+                  <rect x="13" y="13" width="9" height="9" fill="#ffb900"/>
+                </svg>
+              </div>
+            </div>
+            <div class="entry-body">
+              <h3>Physical Design Intern</h3>
+              <p class="entry-sub">Microsoft · Silicon Engineering (SCHIE) Group</p>
+              <ul class="entry-bullets">
+                <li>Replaced a multi-week manual Visio floorplan diagramming workflow with a Tcl automation pipeline in Synopsys Fusion Compiler (~15 minutes on AI accelerator floorplans).</li>
+                <li>Built a schema-versioned JSON intermediate representation and Tkinter diff-tracking GUI to isolate layer variations and back-port edits to physical design tools.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">May 2024 — Jul 2024</span>
+              <span class="entry-label">Chiayi, Taiwan</span>
+              <div class="org-logo-wrap" title="National Chung Cheng University">
+                <img src="logos/ccu.svg" alt="National Chung Cheng University logo">
+              </div>
+            </div>
+            <div class="entry-body">
+              <h3>TEEP Research Fellow</h3>
+              <p class="entry-sub">National Chung Cheng University · Advisor: Prof. Pao-Ann Hsiung</p>
+              <ul class="entry-bullets">
+                <li>Awarded the Ministry of Education Taiwan Experience Education Program (TEEP) fellowship for international research collaboration.</li>
+                <li>Engineered an asynchronous FastAPI backend and web interface for a human-in-the-loop disaster image classification pipeline.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">2022 — 2026</span>
+              <span class="entry-label">Ropar, India</span>
+              <span class="entry-metric">CGPA 7.55 / 10.0</span>
+              <div class="org-logo-wrap" title="IIT Ropar">
+                <img src="logos/iitrpr.svg" alt="IIT Ropar logo">
+              </div>
+            </div>
+            <div class="entry-body">
+              <h3>B.Tech in Electrical Engineering</h3>
+              <p class="entry-sub">Indian Institute of Technology Ropar</p>
+              <p>Coursework: Advanced Computer Architecture, Digital IC Design, Embedded Systems, Digital Electronics. Undergraduate thesis under Dr. Neeraj Goel and Dr. Devarshi Mrinal Das.</p>
+            </div>
+          </article>
+
+          <article class="entry-row">
+            <div class="entry-meta">
+              <span class="entry-date">Honors &amp; Service</span>
+              <span class="entry-label">Fellowships &amp; Leadership</span>
+            </div>
+            <div class="entry-body">
+              <h3>Grants, Scholarships &amp; Leadership</h3>
+              <ul class="entry-bullets">
+                <li><strong>Fellowships &amp; Grants:</strong> TEEP Research Fellowship (MoE Taiwan, 2024); Vidya Lakshmi Merit Scholarship; Hyundai Hope Foundation Innovation Grant (INR 60,000, 2024); NTSE Scholar (NCERT, top 0.1%).</li>
+                <li><strong>Leadership:</strong> Captain, Athletics Team (2023–2026) &amp; Institute Sports Secretary (2024–2025) across 4 Inter-IIT meets (2 Silver medals, all-time 100m meet record); Content Head, SWE Affiliate (2024–2025); Senior Mentor, ISMP (2022–2026).</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Harjas Kaur · Department of Electrical Engineering, IIT Ropar</span>
+      <span><a href="mailto:2022eeb1171@iitrpr.ac.in">2022eeb1171@iitrpr.ac.in</a> · <a href="mailto:harjaskaurbassi@gmail.com">harjaskaurbassi@gmail.com</a></span>
+    </footer>
+  </div>
+
+  <!-- Quick Dossier Sidebar -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <aside class="dossier-sidebar" id="dossier-sidebar" aria-label="Quick Dossier" hidden>
+    <div class="sidebar-header">
+      <span>Quick Dossier</span>
+      <button class="sidebar-close" id="close-sidebar-btn" type="button" aria-label="Close dossier sidebar">Close [Esc]</button>
     </div>
-  </nav>
 
-  <main class="container hero-section">
-    <div class="hero-content reveal">
-      <p class="overline">IIT Ropar · Ixana AI</p>
-      <h1><span class="accent-word">Computer architecture</span>, hardware security, and VLSI.</h1>
-      <p class="subtitle">I work on environmental modeling for PUFs, cache and memory defenses in gem5 and ChampSim, and RTL-to-GDSII digital design.</p>
+    <img src="harjas-photo.jpg" alt="Harjas Kaur" class="sidebar-photo">
 
-      <div class="action-buttons">
-        <a href="research.html" class="btn btn-primary arrow-link">Research &amp; Projects <span class="arrow">→</span></a>
-        <a href="about.html" class="btn btn-secondary">About &amp; Experience</a>
-      </div>
-
-      <div class="home-details">
-        <span>Interests: architecture · hardware security · memory systems</span>
-        <a class="arrow-link" href="mailto:harjaskaurbassi@gmail.com">harjaskaurbassi@gmail.com <span class="arrow">↗</span></a>
-      </div>
+    <div class="sidebar-section">
+      <h4>Contact</h4>
+      <p><a href="mailto:harjaskaurbassi@gmail.com">harjaskaurbassi@gmail.com</a></p>
+      <p><a href="mailto:2022eeb1171@iitrpr.ac.in">2022eeb1171@iitrpr.ac.in</a></p>
+      <p class="mono" style="font-size: 0.8rem;">+91 98055 54463</p>
     </div>
 
-    <aside class="side-pane spotlight-card reveal">
-      <div class="side-pane-img-wrap">
-        <img src="harjas-photo.jpg" alt="Portrait of Harjas Kaur" class="side-pane-photo">
-      </div>
-      <p class="overline">Off the clock</p>
-      <p class="side-pane-text">Outside work, I sketch, run sprints, and train in martial arts.</p>
-      <div class="side-pane-tags">
-        <span>sketching</span>
-        <span>sprinting</span>
-        <span>martial arts</span>
-      </div>
-    </aside>
-  </main>
+    <div class="sidebar-section">
+      <h4>Sections</h4>
+      <ul class="sidebar-nav">
+        <li><a href="#overview" data-sidebar-tab="overview">01 / Overview</a></li>
+        <li><a href="#research" data-sidebar-tab="research">02 / Research &amp; Projects</a></li>
+        <li><a href="#experience" data-sidebar-tab="experience">03 / Experience &amp; Background</a></li>
+      </ul>
+    </div>
 
-  <section class="home-strip" aria-label="Technical highlights">
-    <a class="spec-card spotlight-card reveal arrow-link" href="research.html?filter=security">
-      <strong>01 · PUBLICATION <span class="arrow">↗</span></strong>
-      <span>IEEE ISVLSI 2026<br>PyPUF environmental modeling</span>
-    </a>
-    <a class="spec-card spotlight-card reveal arrow-link" href="research.html?filter=asic">
-      <strong>02 · HDL &amp; VERIF <span class="arrow">↗</span></strong>
-      <span>SystemVerilog · Verilog<br>SVA · RTL verification</span>
-    </a>
-    <a class="spec-card spotlight-card reveal arrow-link" href="research.html?filter=architecture">
-      <strong>03 · ARCH SIM <span class="arrow">↗</span></strong>
-      <span>gem5 · ChampSim<br>ARMv8-A · RISC-V</span>
-    </a>
-    <a class="spec-card spotlight-card reveal arrow-link" href="research.html?filter=asic">
-      <strong>04 · EDA &amp; PD <span class="arrow">↗</span></strong>
-      <span>Fusion Compiler · OpenLane<br>OpenROAD · Sky130 PDK</span>
-    </a>
-  </section>
+    <div class="sidebar-section">
+      <h4>External Links</h4>
+      <ul class="sidebar-nav">
+        <li><a href="https://github.com/harjas-kaur" target="_blank" rel="noreferrer">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/harjas-kaur-bassi/" target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
+        <li><a href="https://zenodo.org/records/22248627" target="_blank" rel="noreferrer">IEEE ISVLSI 2026 Preprint ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <h4>Technical Stack</h4>
+      <p><strong>Simulators:</strong> gem5, ChampSim, PyPUF</p>
+      <p><strong>HDL &amp; ISAs:</strong> SystemVerilog, RISC-V, 8086, ARM</p>
+      <p><strong>EDA:</strong> Synopsys Fusion Compiler, OpenLane, OpenROAD, Cadence Virtuoso, Sky130</p>
+      <p><strong>Code:</strong> C/C++, Python, FastAPI, Tcl, Bash, Git, LaTeX</p>
+    </div>
+  </aside>
 
   <script src="script.js"></script>
 </body>
