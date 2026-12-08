@@ -3,13 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Harjas Kaur — undergraduate researcher in computer architecture, hardware security, and VLSI design.">
-  <title>Harjas Kaur | Computer Architecture &amp; Hardware Security</title>
+  <title>Harjas Kaur | Computer Architecture, Hardware Security &amp; VLSI</title>
+  <meta name="description" content="Harjas Kaur — Computer Architecture, Hardware Security, and VLSI Design researcher (IIT Ropar B.Tech EE, IEEE ISVLSI 2026 author, Ixana AI, ex-Microsoft Physical Design).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://harjas-kaur.github.io/">
+  <meta property="og:title" content="Harjas Kaur | Computer Architecture &amp; Hardware Security">
+  <meta property="og:description" content="Research on physics-informed PUF modeling (IEEE ISVLSI 2026), gem5 RowHammer defenses, ChampSim cache remapping, and RTL-to-GDSII flows.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://harjas-kaur.github.io/">
+  <meta property="og:image" content="https://harjas-kaur.github.io/harjas-photo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Harjas Kaur | Computer Architecture &amp; Hardware Security">
+  <meta name="twitter:description" content="IEEE ISVLSI 2026 author and Silicon Engineering Associate working across PUFs, memory subsystems, and VLSI.">
+  <meta name="twitter:image" content="https://harjas-kaur.github.io/harjas-photo.jpg">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Harjas Kaur",
+    "url": "https://harjas-kaur.github.io/",
+    "image": "https://harjas-kaur.github.io/harjas-photo.jpg",
+    "email": "mailto:harjaskaurbassi@gmail.com",
+    "jobTitle": "Silicon Engineering Associate",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Ixana AI"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Indian Institute of Technology Ropar"
+    },
+    "knowsAbout": [
+      "Computer Architecture",
+      "Hardware Security",
+      "Physically Unclonable Functions",
+      "RowHammer Defenses",
+      "Cache Set Remapping",
+      "VLSI Physical Design",
+      "gem5",
+      "ChampSim",
+      "SystemVerilog"
+    ],
+    "sameAs": [
+      "https://github.com/harjas-kaur",
+      "https://www.linkedin.com/in/harjas-kaur-bassi/",
+      "https://zenodo.org/records/22248627"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary navigation">
     <div class="nav-container">
       <a href="index.html" class="brand">Harjas Kaur</a>
       <div class="nav-links">
@@ -17,29 +69,35 @@
         <a href="research.html">Research</a>
         <a href="about.html">About</a>
       </div>
-      <a class="small-link" href="https://github.com/harjas-kaur" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+        <a class="small-link arrow-link" href="https://github.com/harjas-kaur" target="_blank" rel="noreferrer">GitHub <span class="arrow">↗</span></a>
+      </div>
     </div>
   </nav>
 
   <main class="container hero-section">
-    <div class="hero-content">
-      <p class="overline">Undergraduate Researcher · IIT Ropar</p>
-      <h1>Computer architecture, hardware security, and VLSI design.</h1>
+    <div class="hero-content reveal">
+      <div class="status-pill"><span class="status-dot"></span>Silicon Engineering · Open to PhD Collaborations</div>
+      <p class="overline">IIT Ropar · Ixana AI · ex-Microsoft</p>
+      <h1><span class="accent-word">Computer architecture</span>, hardware security, and VLSI design.</h1>
       <p class="subtitle">I study how architectural decisions interact with physical hardware—from physics-informed PUF reliability modeling and gem5/ChampSim memory defenses to reproducible RTL-to-GDSII flows.</p>
 
       <div class="action-buttons">
-        <a href="research.html" class="btn btn-primary">View Research</a>
+        <a href="research.html" class="btn btn-primary arrow-link">Explore Research <span class="arrow">→</span></a>
         <a href="about.html" class="btn btn-secondary">Background &amp; Timeline</a>
       </div>
 
       <div class="home-details">
-        <span>Interests: architecture · hardware security · memory systems</span>
-        <a href="mailto:harjaskaurbassi@gmail.com">harjaskaurbassi@gmail.com ↗</a>
+        <span>Focus: architecture · hardware security · memory systems</span>
+        <a class="arrow-link" href="mailto:harjaskaurbassi@gmail.com">harjaskaurbassi@gmail.com <span class="arrow">↗</span></a>
       </div>
     </div>
 
-    <aside class="side-pane">
-      <img src="harjas-photo.jpg" alt="Harjas Kaur" class="side-pane-photo">
+    <aside class="side-pane spotlight-card reveal">
+      <div class="side-pane-img-wrap">
+        <img src="harjas-photo.jpg" alt="Portrait of Harjas Kaur" class="side-pane-photo">
+      </div>
       <p class="overline">Off the clock</p>
       <p class="side-pane-text">When I'm not chasing hardware bugs, I'm usually sketching, sprinting, or on a mat doing martial arts. Both silicon and sport reward patience and precision.</p>
       <div class="side-pane-tags">
@@ -50,23 +108,25 @@
     </aside>
   </main>
 
-  <section class="home-strip">
-    <div>
-      <strong>01 · PUBLICATION</strong>
-      <span>IEEE ISVLSI 2026<br>Short paper · <a href="https://zenodo.org/records/22248627" target="_blank" rel="noreferrer">Zenodo ↗</a></span>
-    </div>
-    <div>
-      <strong>HDL &amp; VERIF</strong>
+  <section class="home-strip" aria-label="Technical highlights">
+    <a class="spec-card spotlight-card reveal arrow-link" href="research.html?filter=security">
+      <strong>01 · PUBLICATION <span class="arrow">↗</span></strong>
+      <span>IEEE ISVLSI 2026<br>PyPUF environmental modeling</span>
+    </a>
+    <a class="spec-card spotlight-card reveal arrow-link" href="research.html?filter=asic">
+      <strong>02 · HDL &amp; VERIF <span class="arrow">↗</span></strong>
       <span>SystemVerilog · Verilog<br>SVA · RTL verification</span>
-    </div>
-    <div>
-      <strong>ARCH SIM</strong>
+    </a>
+    <a class="spec-card spotlight-card reveal arrow-link" href="research.html?filter=architecture">
+      <strong>03 · ARCH SIM <span class="arrow">↗</span></strong>
       <span>gem5 · ChampSim<br>ARMv8-A · RISC-V</span>
-    </div>
-    <div>
-      <strong>EDA &amp; PD</strong>
+    </a>
+    <a class="spec-card spotlight-card reveal arrow-link" href="research.html?filter=asic">
+      <strong>04 · EDA &amp; PD <span class="arrow">↗</span></strong>
       <span>Fusion Compiler · OpenLane<br>OpenROAD · Sky130 PDK</span>
-    </div>
+    </a>
   </section>
+
+  <script src="script.js"></script>
 </body>
 </html>

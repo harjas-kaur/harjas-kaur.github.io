@@ -1,0 +1,29 @@
+# Harjas Kaur — Computer Architecture, Hardware Security & VLSI
+
+> Undergraduate researcher (IIT Ropar B.Tech EE, 2022–2026) and Silicon Engineering Associate at Ixana AI (ex-Microsoft Physical Design Intern). Research spans Physically Unclonable Functions (PUFs), RowHammer cache defenses, memory hierarchy optimization, and open-source RTL-to-GDSII flows.
+
+## Key Links
+- Website: https://harjas-kaur.github.io/
+- Research & Projects: https://harjas-kaur.github.io/research.html
+- About & Timeline: https://harjas-kaur.github.io/about.html
+- GitHub: https://github.com/harjas-kaur
+- LinkedIn: https://www.linkedin.com/in/harjas-kaur-bassi/
+- Email: harjaskaurbassi@gmail.com
+
+## Publication
+- **Physics-Informed Environmental Modeling of PUF Architectures Using the PyPUF Framework** — Harjas Kaur, Devarshi Mrinal Das, Neeraj Goel. *IEEE Computer Society Annual Symposium on VLSI (ISVLSI)*, 2026 (Accepted Short Paper).
+  - Preprint: https://zenodo.org/records/22248627
+  - Code: https://github.com/harjas-kaur/pypuf-temp
+  - Findings: Evaluated 100,000 CRPs across 0–140°C and 0.5–3 V using an Alpha-Power-Law delay model; voltage variation degrades reliability more than temperature, and cross-environment MLP attacks achieve 78.6–98.9% accuracy on Arbiter variants vs. ~50% on Permutation and Lightweight Secure PUFs.
+
+## Selected Projects
+- **Cache Line Pinning in gem5**: Ported a RowHammer cache-line pinning defense to ARM AArch64 full-system Linux in gem5 (v20/v21); characterized replacement-starvation kernel hangs across 1K–10M access thresholds.
+- **Dynamic Cache-Set Remapping in ChampSim** (https://github.com/harjas-kaur/champsim-remapping): Epoch-based Victim-Spill and Swap-on-Hit policy across L2 and LLC; cut `473.astar` LLC misses by 1.27% and improved IPC by 0.15% with no extra cache ways.
+- **AXI-Lite to APB Bridge RTL-to-GDSII** (https://github.com/harjas-kaur/asic_projects): SystemVerilog + SVA verification + OpenLane/Sky130 flow raising post-route frequency from 180 MHz to ~190 MHz (+5.6%).
+- **RISC-V RV32I Pipelined Processor** (https://github.com/harjas-kaur/CS204_Project): 5-stage RV32I core with forwarding, hazard detection, BTB, and 2-bit saturating predictor.
+
+## Experience & Education
+- **Ixana AI** (Aug 2026 – Present): Silicon Engineering Associate · Founder's Office (RF transceivers, datasheets, post-silicon validation, DARPA/DoD proposals).
+- **Microsoft (SCHIE)** (May 2025 – Jul 2025): Physical Design Intern (Synopsys Fusion Compiler Tcl automation & JSON/Tkinter floorplan diff-tracking).
+- **National Chung Cheng University, Taiwan** (May 2024 – Jul 2024): TEEP Research Fellow (FastAPI disaster image classification backend).
+- **IIT Ropar** (2022 – 2026): B.Tech in Electrical Engineering (CGPA: 7.55/10).
