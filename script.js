@@ -1,35 +1,21 @@
-const filters = document.querySelectorAll('.filter');
-const cards = document.querySelectorAll('.project-card');
+document.addEventListener('DOMContentLoaded', () => {
+  const buttons = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('[data-category]');
 
-filters.forEach((filter) => {
-  filter.addEventListener('click', () => {
-    filters.forEach((item) => item.classList.remove('active'));
-    filter.classList.add('active');
-    const selected = filter.dataset.filter;
-    cards.forEach((card) => {
-      card.classList.toggle('is-hidden', selected !== 'all' && card.dataset.category !== selected);
+  if (!buttons.length || !items.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+
+      buttons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      items.forEach((item) => {
+        const categories = (item.dataset.category || '').split(/\s+/);
+        const match = filter === 'all' || categories.includes(filter);
+        item.classList.toggle('is-hidden', !match);
+      });
     });
   });
-});
-
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
-
-const copyButton = document.querySelector('.copy-email');
-if (copyButton) copyButton.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(copyButton.dataset.email);
-    copyButton.querySelector('span').textContent = 'Copied';
-    window.setTimeout(() => { copyButton.querySelector('span').textContent = 'Copy'; }, 1600);
-  } catch {
-    copyButton.querySelector('span').textContent = 'Select email';
-  }
 });

@@ -4,70 +4,125 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Harjas Kaur | Research</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <nav class="navbar">
     <div class="nav-container">
       <a href="index.html" class="brand">Harjas Kaur</a>
-      <div class="nav-links"><a href="index.html">Home</a><a href="research.html" class="active">Research</a><a href="about.html">About</a></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="research.html" class="active">Research</a>
+        <a href="about.html">About</a>
+      </div>
       <a class="small-link" href="https://github.com/harjas-kaur" target="_blank" rel="noreferrer">GitHub ↗</a>
     </div>
   </nav>
 
   <main class="container">
     <header class="page-header">
-      <h2>Selected Research & Projects</h2>
-      <p>Research and implementation studies in hardware security, computer architecture, and ASIC design.</p>
+      <p class="overline">Selected Work</p>
+      <h2>Research &amp; Engineering Projects</h2>
+      <p>Publications, simulator studies, and open-source RTL-to-GDSII implementations across hardware security, memory systems, and physical design.</p>
     </header>
 
+    <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+      <button class="filter-btn active" data-filter="all" type="button">All (6)</button>
+      <button class="filter-btn" data-filter="security" type="button">Security &amp; PUFs</button>
+      <button class="filter-btn" data-filter="architecture" type="button">Architecture</button>
+      <button class="filter-btn" data-filter="asic" type="button">ASIC / VLSI</button>
+    </div>
+
+    <article class="featured-card" data-category="security">
+      <span class="tag">Featured · IEEE ISVLSI 2026 (Accepted Short Paper)</span>
+      <h3>Physics-Informed Environmental Modeling of PUF Architectures</h3>
+      <p>Extended PyPUF with an Alpha-Power-Law delay model across 100,000 CRPs (0–140°C, 0.5–3 V). Showed that supply-voltage drift degrades reliability more than temperature and evaluated cross-environment MLP modeling accuracy across Arbiter, Interpose, Permutation, and Lightweight Secure PUFs.</p>
+      <div class="card-links">
+        <a href="https://zenodo.org/records/22248627" class="card-link" target="_blank" rel="noreferrer">Preprint ↗</a>
+        <a href="https://github.com/harjas-kaur/pypuf-temp" class="card-link" target="_blank" rel="noreferrer">Code ↗</a>
+      </div>
+    </article>
+
     <div class="grid-layout">
-      <article class="card">
-        <span class="tag">Thesis · PUFs</span>
-        <h3>Physics-Informed PUF Modeling</h3>
-        <p>Extended the PyPUF simulation pipeline with an Alpha-Power-Law delay model to study reliability across 0–140°C and 0.5–3V operating conditions, with transistor-level simulation used as a reference.</p>
-        <div class="card-links"><a href="https://zenodo.org/records/22248627" class="card-link" target="_blank" rel="noreferrer">Preprint ↗</a><a href="https://github.com/harjas-kaur/pypuf_TandV" class="card-link" target="_blank" rel="noreferrer">Code ↗</a></div>
-      </article>
-
-      <article class="card">
-        <span class="tag">Thesis · Architecture</span>
+      <article class="card" data-category="security architecture">
+        <span class="tag">Thesis · Architecture &amp; Security</span>
         <h3>Cache Line Pinning in gem5</h3>
-        <p>Reimplemented Cache Line Pinning for ARM AArch64 full-system Linux. Traced side-channel risks and identified how excessive pin accumulation can starve replacement and hang kernel boot.</p>
-        <a href="https://github.com/harjas-kaur" class="card-link" target="_blank">View Profile →</a>
+        <p>Ported a RowHammer cache-line pinning defense to ARM AArch64 full-system Linux in gem5 (v20/v21). Characterized a replacement-starvation failure mode across 1K–10M access thresholds where excessive pin accumulation hangs kernel boot.</p>
+        <div class="card-links">
+          <a href="https://github.com/harjas-kaur" class="card-link" target="_blank" rel="noreferrer">GitHub Profile ↗</a>
+        </div>
       </article>
 
-      <article class="card">
-        <span class="tag">Internship · Physical Design</span>
+      <article class="card" data-category="architecture">
+        <span class="tag">Independent · C++ / ChampSim</span>
+        <h3>Dynamic Cache-Set Remapping</h3>
+        <p>Built an epoch-based Victim-Spill and Swap-on-Hit policy across L2 and LLC in ChampSim. Fixed cross-cache counter collisions and fill assertions, cutting 473.astar LLC misses by 1.27% and improving IPC by 0.15%.</p>
+        <div class="card-links">
+          <a href="https://github.com/harjas-kaur/champsim-remapping" class="card-link" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="asic">
+        <span class="tag">Internship · Microsoft Physical Design</span>
         <h3>Floorplan Review Automation</h3>
-        <p>At Microsoft, built a Synopsys Fusion Compiler hierarchy extraction and JSON-to-Visio pipeline to support floorplan review and diff tracking for AI accelerator designs.</p>
+        <p>Built a Synopsys Fusion Compiler Tcl extraction pipeline and Tkinter/JSON diff-tracking GUI for AI accelerator floorplans, reducing multi-week manual Visio diagramming to ~15 minutes.</p>
       </article>
 
-      <article class="card">
-        <span class="tag">Independent · ASIC</span>
+      <article class="card" data-category="asic">
+        <span class="tag">Independent · SystemVerilog &amp; Sky130</span>
         <h3>AXI-Lite to APB Bridge</h3>
-        <p>Compared baseline and pipelined AXI-Lite to APB bridges using SystemVerilog Assertions (SVA). Executed an open-source RTL-to-GDSII flow via OpenLane and Sky130.</p>
-        <a href="https://github.com/harjas-kaur/asic_projects" class="card-link" target="_blank">View on GitHub →</a>
+        <p>Designed baseline and pipelined AXI-Lite to APB bridges verified with SystemVerilog Assertions (SVA). Executed an open-source RTL-to-GDSII flow in OpenLane/Sky130, raising post-route frequency from 180 MHz to ~190 MHz (+5.6%).</p>
+        <div class="card-links">
+          <a href="https://github.com/harjas-kaur/asic_projects" class="card-link" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+        </div>
       </article>
 
-      <article class="card">
-        <span class="tag">Independent · C++</span>
-        <h3>Cache-Set Remapping</h3>
-        <p>Implemented an epoch-based Victim-Spill and Swap-on-Hit set-remapping policy in ChampSim across L2C and LLC. Eliminated MSHR/fill hazards, cut 473.astar LLC misses by 1.27%, and improved IPC (+0.15%) without changing hardware associativity.</p>
-        <a href="https://github.com/harjas-kaur/champsim-remapping" class="card-link" target="_blank">View on GitHub →</a>
-      </article>
-
-      <article class="card">
-        <span class="tag">Coursework · Embedded</span>
-        <h3>RISC-V RV32I Processor</h3>
-        <p>Designed a 5-stage pipelined RV32I core with forwarding, hazard handling, a Branch Target Buffer, and a 2-bit saturating predictor. Verified using Icarus Verilog and GTKWave.</p>
-        <a href="https://github.com/harjas-kaur/CS204_Project" class="card-link" target="_blank">View on GitHub →</a>
+      <article class="card" data-category="architecture asic">
+        <span class="tag">Coursework · Verilog</span>
+        <h3>RISC-V RV32I Pipelined Processor</h3>
+        <p>Designed a 5-stage pipelined RV32I core with data forwarding, hazard detection, a Branch Target Buffer, and a 2-bit saturating predictor. Verified using Icarus Verilog and GTKWave.</p>
+        <div class="card-links">
+          <a href="https://github.com/harjas-kaur/CS204_Project" class="card-link" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+        </div>
       </article>
     </div>
+
     <section class="figures-section">
-      <header class="page-header"><h2>Figures from the repositories</h2><p>Selected layouts and waveforms linked to their original projects.</p></header>
-      <div class="figure-grid"><figure><a href="https://github.com/harjas-kaur/asic_projects" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/harjas-kaur/asic_projects/main/images/pipelined_gds.png" alt="Pipelined AXI-Lite to APB bridge GDS layout"></a><figcaption>Sky130 · Pipelined bridge GDSII</figcaption></figure><figure><a href="https://github.com/harjas-kaur/asic_projects" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/harjas-kaur/asic_projects/main/images/pipelined_routing.png" alt="Routed layout of the pipelined bridge"></a><figcaption>Physical design · Detailed routing</figcaption></figure><figure><a href="https://github.com/harjas-kaur/CS204_Project" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/harjas-kaur/CS204_Project/main/images/branch_pred_gtk.png" alt="GTKWave branch prediction waveform"></a><figcaption>RV32I · BTB prediction waveform</figcaption></figure><figure><a href="https://github.com/harjas-kaur/CS204_Project" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/harjas-kaur/CS204_Project/main/images/mispredE-1.png" alt="GTKWave branch misprediction recovery waveform"></a><figcaption>Pipeline verification · Recovery</figcaption></figure></div>
+      <header class="page-header">
+        <p class="overline">Artifacts</p>
+        <h2>Figures from the Repositories</h2>
+        <p>Selected GDSII layouts, detailed routing views, and verification waveforms.</p>
+      </header>
+      <div class="figure-grid">
+        <figure>
+          <a href="https://github.com/harjas-kaur/asic_projects" target="_blank" rel="noreferrer">
+            <img src="https://raw.githubusercontent.com/harjas-kaur/asic_projects/main/images/pipelined_gds.png" alt="Pipelined AXI-Lite to APB bridge GDS layout">
+          </a>
+          <figcaption>Sky130 · Pipelined bridge GDSII</figcaption>
+        </figure>
+        <figure>
+          <a href="https://github.com/harjas-kaur/asic_projects" target="_blank" rel="noreferrer">
+            <img src="https://raw.githubusercontent.com/harjas-kaur/asic_projects/main/images/pipelined_routing.png" alt="Routed layout of the pipelined bridge">
+          </a>
+          <figcaption>Physical design · Detailed routing</figcaption>
+        </figure>
+        <figure>
+          <a href="https://github.com/harjas-kaur/CS204_Project" target="_blank" rel="noreferrer">
+            <img src="https://raw.githubusercontent.com/harjas-kaur/CS204_Project/main/images/branch_pred_gtk.png" alt="GTKWave branch prediction waveform">
+          </a>
+          <figcaption>RV32I · BTB prediction waveform</figcaption>
+        </figure>
+        <figure>
+          <a href="https://github.com/harjas-kaur/CS204_Project" target="_blank" rel="noreferrer">
+            <img src="https://raw.githubusercontent.com/harjas-kaur/CS204_Project/main/images/mispredE-1.png" alt="GTKWave branch misprediction recovery waveform">
+          </a>
+          <figcaption>Pipeline verification · Misprediction recovery</figcaption>
+        </figure>
+      </div>
     </section>
   </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
